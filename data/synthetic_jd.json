@@ -1,0 +1,19 @@
+{
+  "job_id": "5d476862-9852-4877-9c3e-7899d3f10908",
+  "title": "Senior Backend Engineer",
+  "must_have_skills": [
+    "python",
+    "fastapi",
+    "sql",
+    "docker",
+    "aws"
+  ],
+  "nice_to_have_skills": [
+    "kubernetes",
+    "redis",
+    "ci/cd"
+  ],
+  "min_years_of_experience": 5.0,
+  "domain": "FinTech",
+  "responsibilities": "Design and implement scalable REST APIs in Python. Deploy using Docker and AWS."
+}

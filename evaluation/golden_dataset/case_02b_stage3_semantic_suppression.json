@@ -1,0 +1,94 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_02b_stage3_semantic_suppression",
+    "companion_case": "case_02a tests the DIFFERENT failure mode where buzzwords appear ONLY in the skills array -- see that file for the Stage 1 drop test.",
+    "purpose": "A candidate whose profile.summary and career_history.description genuinely mention AI/ML buzzwords (so has_recsys_keyword SHOULD and correctly DOES fire -- this is not a Stage 1 bug) but whose actual described work is thin, tangential, or aspirational rather than substantive hands-on system-building. This tests whether BGE semantic matching acts as the SECOND line of defense after the keyword gate -- i.e. passing the cheap keyword filter is necessary but not sufficient. A keyword hit should not be confused with genuine relevance.",
+    "expected": {
+      "CAND_9000005": "has_target_title likely False ('IT Support Specialist' matches no target regex term) but has_recsys_keyword should be True (summary explicitly says 'curious about recommendation systems and retrieval'). Because the underlying career_history describes helpdesk ticket resolution and laptop provisioning, NOT actual ranking/retrieval/RAG system-building, BGE semantic agreement against the Senior AI Engineer JD should be low. The combination of det_score (boosted only by the keyword half-credit, since has_target_title is False) and a low sem_score should keep this candidate's base_score well below a genuine Tier-5 hands-on builder (see case_03), even though both candidates clear the Stage 1 gate on the same has_recsys_keyword=True signal."
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000005",
+      "profile": {
+        "anonymized_name": "Thin Substance Aspirational",
+        "headline": "IT Support Specialist | Curious About AI",
+        "summary": "IT support specialist with 4 years of experience handling helpdesk tickets, laptop provisioning, and basic network troubleshooting. Recently became curious about recommendation systems and retrieval after watching some online courses, and would love to explore search and ranking technology in a future role, though I haven't yet had the chance to apply it hands-on.",
+        "location": "Pune, Maharashtra",
+        "country": "India",
+        "years_of_experience": 4.0,
+        "current_title": "IT Support Specialist",
+        "current_company": "Helpdesk Solutions Ltd",
+        "current_company_size": "201-500",
+        "current_industry": "IT Services"
+      },
+      "career_history": [
+        {
+          "company": "Helpdesk Solutions Ltd",
+          "title": "IT Support Specialist",
+          "start_date": "2022-02-01",
+          "end_date": null,
+          "duration_months": 53,
+          "is_current": true,
+          "industry": "IT Services",
+          "company_size": "201-500",
+          "description": "Resolved an average of 30 helpdesk tickets per day covering password resets, laptop provisioning, and printer connectivity issues. Maintained the internal asset inventory spreadsheet. Started watching online courses about search and ranking and retrieval out of personal interest, but have not applied any of it in a work project yet."
+        },
+        {
+          "company": "QuickFix IT",
+          "title": "Junior Technician",
+          "start_date": "2020-01-01",
+          "end_date": "2022-01-15",
+          "duration_months": 24,
+          "is_current": false,
+          "industry": "IT Services",
+          "company_size": "11-50",
+          "description": "Performed on-site hardware repairs and basic software installation for small business clients."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic Polytechnic",
+          "degree": "Diploma",
+          "field_of_study": "Information Technology",
+          "start_year": 2017,
+          "end_year": 2020,
+          "grade": "70%",
+          "tier": "tier_4"
+        }
+      ],
+      "skills": [
+        {"name": "Windows Troubleshooting", "proficiency": "advanced", "endorsements": 8, "duration_months": 53},
+        {"name": "Networking Basics", "proficiency": "intermediate", "endorsements": 3, "duration_months": 40},
+        {"name": "Python", "proficiency": "beginner", "endorsements": 0, "duration_months": 6}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 60.0,
+        "signup_date": "2026-01-10",
+        "last_active_date": "2026-06-20",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 5,
+        "applications_submitted_30d": 3,
+        "recruiter_response_rate": 0.5,
+        "avg_response_time_hours": 40.0,
+        "skill_assessment_scores": {},
+        "connection_count": 60,
+        "endorsements_received": 11,
+        "notice_period_days": 15,
+        "expected_salary_range_inr_lpa": {"min": 6.0, "max": 9.0},
+        "preferred_work_mode": "onsite",
+        "willing_to_relocate": true,
+        "github_activity_score": -1,
+        "search_appearance_30d": 5,
+        "saved_by_recruiters_30d": 0,
+        "interview_completion_rate": 0.4,
+        "offer_acceptance_rate": -1,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": false
+      }
+    }
+  ]
+}

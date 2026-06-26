@@ -1,0 +1,94 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_05_title_protection",
+    "purpose": "Regression test for the exact gap closed in Phase 3 review: a candidate who clears Stage 1 SOLELY via has_target_title (title contains 'Backend', matching the target-title regex) with NO recsys keywords anywhere in summary/headline/career_history, NO leadership-title terms, and a thin/generic skills list. Before the fix, evidence_coverage = len(provenance_graph)/5.0 would be near-zero for this candidate because has_target_title produced no provenance_graph entry -- only has_recsys_keyword, skill_*, and leadership_months did. After the fix, has_target_title now appends its own ProvenanceRecord (source_type='Profile Current Title', span = the matched substring in current_title), so evidence_coverage should reflect at least this one grounded feature.",
+    "expected": {
+      "CAND_9000008": "has_target_title=True (title 'Backend Engineer' matches the title regex). has_recsys_keyword=False (no recsys terms anywhere in text). leadership_months=0 (no leadership terms in any career_history title). features.provenance_graph should contain a 'has_target_title' key with exactly one ProvenanceRecord, source_type='Profile Current Title', span_start/span_end bounding the word 'Backend' in current_title. evidence_coverage = len(provenance_graph)/5.0 should be > 0 (specifically ~0.2 if has_target_title is the ONLY populated key, versus 0.0 before the fix). This is the regression test that proves the Phase 3 fix is actually wired in, not just described."
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000008",
+      "profile": {
+        "anonymized_name": "Title Only Evidence",
+        "headline": "Backend Engineer",
+        "summary": "Backend engineer with 5 years building and maintaining REST APIs and relational database schemas for internal business applications.",
+        "location": "Chennai, Tamil Nadu",
+        "country": "India",
+        "years_of_experience": 5.0,
+        "current_title": "Backend Engineer",
+        "current_company": "Steady Systems Pvt Ltd",
+        "current_company_size": "51-200",
+        "current_industry": "Enterprise Software"
+      },
+      "career_history": [
+        {
+          "company": "Steady Systems Pvt Ltd",
+          "title": "Backend Engineer",
+          "start_date": "2021-02-01",
+          "end_date": null,
+          "duration_months": 64,
+          "is_current": true,
+          "industry": "Enterprise Software",
+          "company_size": "51-200",
+          "description": "Built and maintained REST APIs in Java Spring Boot for an internal HR management application. Wrote database migration scripts and maintained the PostgreSQL schema. Fixed bugs reported by the QA team and participated in routine code review."
+        },
+        {
+          "company": "Basic Tech Solutions",
+          "title": "Junior Backend Developer",
+          "start_date": "2019-07-01",
+          "end_date": "2021-01-15",
+          "duration_months": 18,
+          "is_current": false,
+          "industry": "Enterprise Software",
+          "company_size": "11-50",
+          "description": "Maintained a legacy PHP codebase for a small business invoicing tool. Handled bug fixes and minor feature requests."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic College of Engineering",
+          "degree": "B.E.",
+          "field_of_study": "Computer Science",
+          "start_year": 2015,
+          "end_year": 2019,
+          "grade": "7.2 CGPA",
+          "tier": "tier_3"
+        }
+      ],
+      "skills": [
+        {"name": "Java", "proficiency": "intermediate", "endorsements": 6, "duration_months": 64},
+        {"name": "Spring Boot", "proficiency": "intermediate", "endorsements": 4, "duration_months": 50},
+        {"name": "PostgreSQL", "proficiency": "intermediate", "endorsements": 3, "duration_months": 40},
+        {"name": "PHP", "proficiency": "beginner", "endorsements": 1, "duration_months": 18}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 72.0,
+        "signup_date": "2025-12-01",
+        "last_active_date": "2026-06-18",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 6,
+        "applications_submitted_30d": 2,
+        "recruiter_response_rate": 0.55,
+        "avg_response_time_hours": 36.0,
+        "skill_assessment_scores": {},
+        "connection_count": 90,
+        "endorsements_received": 14,
+        "notice_period_days": 30,
+        "expected_salary_range_inr_lpa": {"min": 9.0, "max": 13.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": true,
+        "github_activity_score": 3.0,
+        "search_appearance_30d": 10,
+        "saved_by_recruiters_30d": 0,
+        "interview_completion_rate": 0.6,
+        "offer_acceptance_rate": -1,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+candidate_id,should_interview,score,strengths,risks,interview_questions,evidence
+CAND_9000006,True,0.6012,"Demonstrates direct, verifiable experience with recommendation systems or retrieval architecture. | High career stability with an average tenure of 47.5 months.",No major structural risks identified.,Can you walk me through the architecture of the highest-throughput system you've designed?,[13 items derived]

@@ -1,0 +1,101 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_02a_stage1_keyword_stuffer_rejection",
+    "companion_case": "case_02b tests the DIFFERENT failure mode where buzzwords appear in TEXT (summary/description) but the candidate's actual substance is thin -- see that file for the Stage 3 suppression test.",
+    "purpose": "A candidate who lists every AI/ML buzzword ONLY in their skills array (never in summary, headline, or career_history descriptions) while their actual title and career_history describe unrelated work (marketing). This is the JD's own explicit trap example. IMPORTANT: has_recsys_keyword (per the real pipeline code) only scans profile.summary/headline and career_history.description -- it does NOT scan the skills array. So this candidate's has_recsys_keyword should come back False, and has_target_title should also be False ('Marketing Manager' matches no target-title regex term). This tests that Stage 1 correctly drops a pure skills-array stuffer BEFORE it ever reaches semantic matching -- proving the skills list alone cannot smuggle a candidate past the coarse filter, regardless of how many buzzwords it contains.",
+    "expected": {
+      "CAND_9000004": "Stage 1 has_target_title should be False (title regex requires backend|software|machine learning|ml|data|ai as whole words -- 'Marketing Manager' matches none). has_recsys_keyword should be False (career_history descriptions are about campaigns, not retrieval/ranking systems). This candidate should be DROPPED at Stage 1 despite 10 AI/ML skill entries, proving the skills array alone cannot smuggle a candidate past the coarse filter."
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000004",
+      "profile": {
+        "anonymized_name": "Keyword Stuffer Marketing",
+        "headline": "Marketing Manager | Growth & Brand",
+        "summary": "Experienced marketing manager focused on growth campaigns, brand strategy, and customer acquisition. Passionate about leveraging modern tools to drive results.",
+        "location": "Mumbai, Maharashtra",
+        "country": "India",
+        "years_of_experience": 7.0,
+        "current_title": "Marketing Manager",
+        "current_company": "BrightAds Media",
+        "current_company_size": "201-500",
+        "current_industry": "Advertising"
+      },
+      "career_history": [
+        {
+          "company": "BrightAds Media",
+          "title": "Marketing Manager",
+          "start_date": "2022-01-01",
+          "end_date": null,
+          "duration_months": 53,
+          "is_current": true,
+          "industry": "Advertising",
+          "company_size": "201-500",
+          "description": "Led a team of 4 in planning and executing multi-channel ad campaigns for D2C clients. Managed budgets, vendor relationships, and campaign performance reporting. Worked with the design team to produce creative assets and ran A/B tests on ad copy."
+        },
+        {
+          "company": "Reach Media Group",
+          "title": "Marketing Associate",
+          "start_date": "2018-06-01",
+          "end_date": "2021-12-01",
+          "duration_months": 42,
+          "is_current": false,
+          "industry": "Advertising",
+          "company_size": "51-200",
+          "description": "Coordinated social media calendars, wrote ad copy, and assisted with influencer partnership outreach."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic School of Management",
+          "degree": "MBA",
+          "field_of_study": "Marketing",
+          "start_year": 2016,
+          "end_year": 2018,
+          "grade": "3.4 GPA",
+          "tier": "tier_2"
+        }
+      ],
+      "skills": [
+        {"name": "Machine Learning", "proficiency": "expert", "endorsements": 2, "duration_months": 6},
+        {"name": "Deep Learning", "proficiency": "expert", "endorsements": 1, "duration_months": 6},
+        {"name": "RAG", "proficiency": "advanced", "endorsements": 0, "duration_months": 3},
+        {"name": "Retrieval", "proficiency": "advanced", "endorsements": 0, "duration_months": 3},
+        {"name": "Ranking Systems", "proficiency": "expert", "endorsements": 0, "duration_months": 4},
+        {"name": "Pinecone", "proficiency": "advanced", "endorsements": 0, "duration_months": 2},
+        {"name": "AI Strategy", "proficiency": "expert", "endorsements": 5, "duration_months": 6},
+        {"name": "LLMs", "proficiency": "expert", "endorsements": 1, "duration_months": 4},
+        {"name": "Vector Databases", "proficiency": "advanced", "endorsements": 0, "duration_months": 3},
+        {"name": "Recommendation Systems", "proficiency": "expert", "endorsements": 1, "duration_months": 5}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 90.0,
+        "signup_date": "2025-11-01",
+        "last_active_date": "2026-06-15",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 30,
+        "applications_submitted_30d": 5,
+        "recruiter_response_rate": 0.7,
+        "avg_response_time_hours": 12.0,
+        "skill_assessment_scores": {},
+        "connection_count": 500,
+        "endorsements_received": 11,
+        "notice_period_days": 30,
+        "expected_salary_range_inr_lpa": {"min": 20.0, "max": 30.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": true,
+        "github_activity_score": -1,
+        "search_appearance_30d": 60,
+        "saved_by_recruiters_30d": 3,
+        "interview_completion_rate": 0.9,
+        "offer_acceptance_rate": 0.8,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": true
+      }
+    }
+  ]
+}

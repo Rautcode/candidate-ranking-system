@@ -1,0 +1,95 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_04_availability_gating",
+    "purpose": "A candidate who is an excellent technical match on every signal (title, recsys keywords, leadership, semantic agreement) but has severely degraded availability signals: very low recruiter_response_rate, a notice period over the 60-day penalty threshold, and a last_active_date far over 180 days before RIEConfig.REFERENCE_DATE (2026-07-01). This tests that _apply_redrob_multipliers correctly compounds all three penalties AND that MULTIPLIER_FLOOR correctly prevents the compounded penalty from erasing a structurally excellent technical match down to near-zero. Per the reviewed code: multiplier = recruiter_response_rate * (0.5 if notice>60 else 1) * (0.8 if inactive>180 else 1), then final_multiplier = max(multiplier, MULTIPLIER_FLOOR=0.1), then final_score = base_score * final_multiplier.",
+    "expected": {
+      "CAND_9000007": "recruiter_response_rate=0.05, notice_period_days=90 (>60, triggers 0.5x), last_active_date=2025-10-01 (273 days before REFERENCE_DATE, >180, triggers 0.8x). Raw multiplier = 0.05 * 0.5 * 0.8 = 0.02, which is BELOW MULTIPLIER_FLOOR (0.1), so final_multiplier should clamp to exactly 0.1, not 0.02. final_score should equal base_score * 0.1, not base_score * 0.02. This candidate's base_score (pre-multiplier) should be high given strong title/keyword/semantic signals -- the test is specifically that the FLOOR engages, not that the candidate ranks #1 overall."
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000007",
+      "profile": {
+        "anonymized_name": "Strong Fit Unavailable",
+        "headline": "Senior Machine Learning Engineer | Search & Ranking",
+        "summary": "Senior ML engineer with 8 years building production search, ranking, and retrieval systems at scale. Deep experience with embeddings-based retrieval and hybrid search infrastructure.",
+        "location": "Pune, Maharashtra",
+        "country": "India",
+        "years_of_experience": 8.0,
+        "current_title": "Senior Machine Learning Engineer",
+        "current_company": "Vertex Search Co",
+        "current_company_size": "501-1000",
+        "current_industry": "Internet"
+      },
+      "career_history": [
+        {
+          "company": "Vertex Search Co",
+          "title": "Senior Machine Learning Engineer",
+          "start_date": "2020-01-01",
+          "end_date": null,
+          "duration_months": 78,
+          "is_current": true,
+          "industry": "Internet",
+          "company_size": "501-1000",
+          "description": "Led the team responsible for the core ranking and retrieval system powering product search for 10 million monthly users. Designed and shipped a hybrid retrieval pipeline combining dense embeddings with traditional inverted-index search, followed by a learned re-ranking layer. Built the offline evaluation infrastructure (NDCG, MRR) used to validate every model change before production rollout. Mentored two junior engineers on retrieval system design."
+        },
+        {
+          "company": "DataForge Labs",
+          "title": "Lead Data Scientist",
+          "start_date": "2016-03-01",
+          "end_date": "2019-12-15",
+          "duration_months": 45,
+          "is_current": false,
+          "industry": "Software",
+          "company_size": "201-500",
+          "description": "Led a small team building recommendation models for an e-commerce client base. Owned the model retraining pipeline and embedding refresh process."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic Institute of Technology",
+          "degree": "M.Tech",
+          "field_of_study": "Computer Science",
+          "start_year": 2014,
+          "end_year": 2016,
+          "grade": "8.6 CGPA",
+          "tier": "tier_2"
+        }
+      ],
+      "skills": [
+        {"name": "Embeddings", "proficiency": "expert", "endorsements": 40, "duration_months": 78},
+        {"name": "Retrieval Systems", "proficiency": "expert", "endorsements": 35, "duration_months": 78},
+        {"name": "Learning to Rank", "proficiency": "expert", "endorsements": 28, "duration_months": 60},
+        {"name": "Python", "proficiency": "expert", "endorsements": 50, "duration_months": 96},
+        {"name": "FAISS", "proficiency": "advanced", "endorsements": 20, "duration_months": 48}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 95.0,
+        "signup_date": "2024-01-01",
+        "last_active_date": "2025-10-01",
+        "open_to_work_flag": false,
+        "profile_views_received_30d": 2,
+        "applications_submitted_30d": 0,
+        "recruiter_response_rate": 0.05,
+        "avg_response_time_hours": 400.0,
+        "skill_assessment_scores": {},
+        "connection_count": 600,
+        "endorsements_received": 173,
+        "notice_period_days": 90,
+        "expected_salary_range_inr_lpa": {"min": 45.0, "max": 60.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": false,
+        "github_activity_score": 30.0,
+        "search_appearance_30d": 5,
+        "saved_by_recruiters_30d": 0,
+        "interview_completion_rate": 0.3,
+        "offer_acceptance_rate": 0.2,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": true
+      }
+    }
+  ]
+}

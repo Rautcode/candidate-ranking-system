@@ -1,0 +1,244 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_01_honeypot_rejection",
+    "purpose": "Three independently-adversarial candidates, each violating exactly one Stage 0 rule. Assert HoneypotFilter.is_honeypot(candidate)[0] == True for all three. Each candidate isolates a SINGLE rule so a failing assertion tells you exactly which check broke, not just that 'something' broke.",
+    "expected": {
+      "CAND_9000001": "True - total career_history duration (109 months) vastly exceeds years_of_experience*12 (24 months) + margin (24 months)",
+      "CAND_9000002": "True - 'expert' proficiency in 'Kubernetes' with duration_months=0",
+      "CAND_9000003": "True - overlapping employment: second role starts 457 days before first role's end_date (well clear of the 365-day threshold)"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000001",
+      "profile": {
+        "anonymized_name": "Honeypot Duration Mismatch",
+        "headline": "Software Engineer",
+        "summary": "Claims 2 years of experience but career history totals over 9 years across two roles.",
+        "location": "Pune, Maharashtra",
+        "country": "India",
+        "years_of_experience": 2.0,
+        "current_title": "Software Engineer",
+        "current_company": "Acme Corp",
+        "current_company_size": "201-500",
+        "current_industry": "Software"
+      },
+      "career_history": [
+        {
+          "company": "Acme Corp",
+          "title": "Software Engineer",
+          "start_date": "2021-01-01",
+          "end_date": null,
+          "duration_months": 65,
+          "is_current": true,
+          "industry": "Software",
+          "company_size": "201-500",
+          "description": "Worked on backend services."
+        },
+        {
+          "company": "Previous Co",
+          "title": "Junior Developer",
+          "start_date": "2017-01-01",
+          "end_date": "2020-12-01",
+          "duration_months": 44,
+          "is_current": false,
+          "industry": "Software",
+          "company_size": "11-50",
+          "description": "Worked on internal tooling."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic University",
+          "degree": "B.Tech",
+          "field_of_study": "Computer Science",
+          "start_year": 2017,
+          "end_year": 2021,
+          "grade": "7.5 CGPA",
+          "tier": "tier_3"
+        }
+      ],
+      "skills": [
+        {"name": "Python", "proficiency": "intermediate", "endorsements": 5, "duration_months": 24}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 70.0,
+        "signup_date": "2025-06-01",
+        "last_active_date": "2026-06-01",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 10,
+        "applications_submitted_30d": 1,
+        "recruiter_response_rate": 0.5,
+        "avg_response_time_hours": 48.0,
+        "skill_assessment_scores": {},
+        "connection_count": 100,
+        "endorsements_received": 5,
+        "notice_period_days": 30,
+        "expected_salary_range_inr_lpa": {"min": 10.0, "max": 15.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": true,
+        "github_activity_score": 5.0,
+        "search_appearance_30d": 20,
+        "saved_by_recruiters_30d": 1,
+        "interview_completion_rate": 0.5,
+        "offer_acceptance_rate": -1,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": false
+      }
+    },
+    {
+      "candidate_id": "CAND_9000002",
+      "profile": {
+        "anonymized_name": "Honeypot Expert Zero Duration",
+        "headline": "Senior Backend Engineer | Kubernetes Expert",
+        "summary": "Lists expert-level Kubernetes proficiency despite zero recorded duration using the skill — a classic profile-padding signature.",
+        "location": "Bengaluru, Karnataka",
+        "country": "India",
+        "years_of_experience": 6.0,
+        "current_title": "Senior Backend Engineer",
+        "current_company": "Globex Inc",
+        "current_company_size": "501-1000",
+        "current_industry": "Software"
+      },
+      "career_history": [
+        {
+          "company": "Globex Inc",
+          "title": "Senior Backend Engineer",
+          "start_date": "2020-01-01",
+          "end_date": null,
+          "duration_months": 72,
+          "is_current": true,
+          "industry": "Software",
+          "company_size": "501-1000",
+          "description": "Built backend services in Go and Python. No container orchestration work performed."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic Institute of Technology",
+          "degree": "B.E.",
+          "field_of_study": "Computer Science",
+          "start_year": 2016,
+          "end_year": 2020,
+          "grade": "8.0 CGPA",
+          "tier": "tier_2"
+        }
+      ],
+      "skills": [
+        {"name": "Go", "proficiency": "advanced", "endorsements": 20, "duration_months": 70},
+        {"name": "Kubernetes", "proficiency": "expert", "endorsements": 1, "duration_months": 0}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 80.0,
+        "signup_date": "2025-03-01",
+        "last_active_date": "2026-06-10",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 15,
+        "applications_submitted_30d": 2,
+        "recruiter_response_rate": 0.6,
+        "avg_response_time_hours": 30.0,
+        "skill_assessment_scores": {},
+        "connection_count": 200,
+        "endorsements_received": 21,
+        "notice_period_days": 30,
+        "expected_salary_range_inr_lpa": {"min": 25.0, "max": 35.0},
+        "preferred_work_mode": "remote",
+        "willing_to_relocate": false,
+        "github_activity_score": 10.0,
+        "search_appearance_30d": 40,
+        "saved_by_recruiters_30d": 2,
+        "interview_completion_rate": 0.8,
+        "offer_acceptance_rate": 0.5,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": true
+      }
+    },
+    {
+      "candidate_id": "CAND_9000003",
+      "profile": {
+        "anonymized_name": "Honeypot Overlapping Dates",
+        "headline": "Data Engineer",
+        "summary": "Two full-time roles with a 400+ day overlap between them, with neither role marked is_current at the time of overlap.",
+        "location": "Hyderabad, Telangana",
+        "country": "India",
+        "years_of_experience": 5.0,
+        "current_title": "Data Engineer",
+        "current_company": "Initech",
+        "current_company_size": "1001-5000",
+        "current_industry": "IT Services"
+      },
+      "career_history": [
+        {
+          "company": "Initech",
+          "title": "Data Engineer",
+          "start_date": "2021-06-01",
+          "end_date": "2023-01-01",
+          "duration_months": 19,
+          "is_current": false,
+          "industry": "IT Services",
+          "company_size": "1001-5000",
+          "description": "Built ETL pipelines on Airflow."
+        },
+        {
+          "company": "Hooli",
+          "title": "Data Analyst",
+          "start_date": "2020-01-01",
+          "end_date": "2022-09-01",
+          "duration_months": 32,
+          "is_current": false,
+          "industry": "Software",
+          "company_size": "201-500",
+          "description": "Built dashboards in Tableau. This role overlaps the Initech role above by over a year."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic State University",
+          "degree": "B.Sc",
+          "field_of_study": "Statistics",
+          "start_year": 2016,
+          "end_year": 2020,
+          "grade": "75%",
+          "tier": "tier_3"
+        }
+      ],
+      "skills": [
+        {"name": "SQL", "proficiency": "advanced", "endorsements": 10, "duration_months": 60},
+        {"name": "Airflow", "proficiency": "intermediate", "endorsements": 5, "duration_months": 24}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 65.0,
+        "signup_date": "2025-09-01",
+        "last_active_date": "2026-05-01",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 8,
+        "applications_submitted_30d": 1,
+        "recruiter_response_rate": 0.4,
+        "avg_response_time_hours": 60.0,
+        "skill_assessment_scores": {},
+        "connection_count": 80,
+        "endorsements_received": 15,
+        "notice_period_days": 30,
+        "expected_salary_range_inr_lpa": {"min": 12.0, "max": 18.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": true,
+        "github_activity_score": -1,
+        "search_appearance_30d": 12,
+        "saved_by_recruiters_30d": 0,
+        "interview_completion_rate": 0.6,
+        "offer_acceptance_rate": -1,
+        "verified_email": true,
+        "verified_phone": false,
+        "linkedin_connected": true
+      }
+    }
+  ]
+}

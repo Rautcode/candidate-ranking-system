@@ -1,0 +1,96 @@
+{
+  "_fixture_meta": {
+    "case_id": "case_03_tier5_promotion",
+    "purpose": "The JD's own explicit example: 'A Tier 5 candidate may not use the words RAG or Pinecone in their profile, but if their career history shows they built a recommendation system at a product company, they're a fit.' This candidate's title and skills list deliberately contain NONE of the target-title regex terms (backend|software|machine learning|ml|data|ai) and NONE of the recsys keyword regex terms (recommendation|recsys|ranking|retrieval|search|pinecone|rag) in profile.summary/headline. The ONLY place the substantive signal appears is buried in a career_history[].description, which must independently trigger has_recsys_keyword via the description-scanning loop, and must score high on BGE semantic agreement against the JD text because the actual system-building substance is real and detailed.",
+    "expected": {
+      "CAND_9000006": "has_target_title should be False (title is 'Platform Engineer', matches no target regex term -- deliberately chosen to be adjacent-but-not-matching). has_recsys_keyword should be True, sourced specifically from career_history.description (the word 'ranking' and 'retrieval' appear in the Quanta Systems role description, not in title/summary/headline). provenance_graph should contain a 'has_recsys_keyword' entry with source_type='CareerHistory Description'. sem_score against the Senior AI Engineer JD should be high because the description concretely matches the JD's stated needs (embeddings, hybrid retrieval, production deployment, recruiter-style search ranking). Final score should rank this candidate competitively despite zero keyword matches in title or skills."
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND_9000006",
+      "profile": {
+        "anonymized_name": "Hidden Gem Platform Engineer",
+        "headline": "Platform Engineer | Distributed Systems",
+        "summary": "Platform engineer with 7 years building backend infrastructure for high-traffic consumer products. Strong systems fundamentals: distributed caching, service reliability, large-scale data processing. I focus on making other teams' features fast and dependable in production.",
+        "location": "Bengaluru, Karnataka",
+        "country": "India",
+        "years_of_experience": 7.0,
+        "current_title": "Platform Engineer",
+        "current_company": "Quanta Systems",
+        "current_company_size": "1001-5000",
+        "current_industry": "Internet"
+      },
+      "career_history": [
+        {
+          "company": "Quanta Systems",
+          "title": "Platform Engineer",
+          "start_date": "2021-04-01",
+          "end_date": null,
+          "duration_months": 62,
+          "is_current": true,
+          "industry": "Internet",
+          "company_size": "1001-5000",
+          "description": "Owned the matching infrastructure that decides which listings surface to which users on our marketplace product, serving over 4 million daily active users. Replaced a legacy keyword-match lookup with a hybrid retrieval pipeline combining a sentence-embedding index with traditional inverted-index search, then added a learned ranking layer on top to reorder candidates before they reach the user. Ran extensive A/B tests comparing the new ranking approach against the old system, measuring click-through and conversion lift. Owned the on-call rotation for the retrieval service and handled multiple production incidents involving stale index data and embedding drift after model updates. Worked directly with the data science team to define what 'good' looked like for the ranking model and built the offline evaluation harness they used to compare candidate models before deployment."
+        },
+        {
+          "company": "Vertex Marketplace",
+          "title": "Backend Developer",
+          "start_date": "2018-06-01",
+          "end_date": "2021-03-15",
+          "duration_months": 33,
+          "is_current": false,
+          "industry": "E-commerce",
+          "company_size": "501-1000",
+          "description": "Built core transaction and inventory services in Java and PostgreSQL. Contributed to the early version of the product search experience, working alongside a senior engineer to move it from plain SQL LIKE queries to an Elasticsearch-backed index."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Generic Regional Engineering College",
+          "degree": "B.Tech",
+          "field_of_study": "Information Technology",
+          "start_year": 2014,
+          "end_year": 2018,
+          "grade": "7.9 CGPA",
+          "tier": "tier_3"
+        }
+      ],
+      "skills": [
+        {"name": "Java", "proficiency": "expert", "endorsements": 30, "duration_months": 84},
+        {"name": "Distributed Systems", "proficiency": "advanced", "endorsements": 18, "duration_months": 60},
+        {"name": "PostgreSQL", "proficiency": "advanced", "endorsements": 22, "duration_months": 70},
+        {"name": "Elasticsearch", "proficiency": "advanced", "endorsements": 14, "duration_months": 48},
+        {"name": "Kafka", "proficiency": "intermediate", "endorsements": 9, "duration_months": 36},
+        {"name": "Service Reliability", "proficiency": "advanced", "endorsements": 11, "duration_months": 50}
+      ],
+      "certifications": [],
+      "languages": [],
+      "redrob_signals": {
+        "profile_completeness_score": 88.0,
+        "signup_date": "2025-08-01",
+        "last_active_date": "2026-06-22",
+        "open_to_work_flag": true,
+        "profile_views_received_30d": 18,
+        "applications_submitted_30d": 1,
+        "recruiter_response_rate": 0.75,
+        "avg_response_time_hours": 10.0,
+        "skill_assessment_scores": {},
+        "connection_count": 410,
+        "endorsements_received": 104,
+        "notice_period_days": 45,
+        "expected_salary_range_inr_lpa": {"min": 32.0, "max": 45.0},
+        "preferred_work_mode": "hybrid",
+        "willing_to_relocate": true,
+        "github_activity_score": 22.5,
+        "search_appearance_30d": 55,
+        "saved_by_recruiters_30d": 6,
+        "interview_completion_rate": 1.0,
+        "offer_acceptance_rate": 1.0,
+        "verified_email": true,
+        "verified_phone": true,
+        "linkedin_connected": true
+      }
+    }
+  ]
+}
