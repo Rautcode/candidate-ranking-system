@@ -83,9 +83,11 @@ class FeaturePipeline:
         # Check all career history descriptions
         for role in candidate.career_history:
             if role.description:
+                doc_hash = None
                 for match in self._recsys_regex.finditer(role.description):
                     features.has_recsys_keyword = True
-                    doc_hash = self._compute_hash(role.description)
+                    if doc_hash is None:
+                        doc_hash = self._compute_hash(role.description)
                     
                     features.provenance_graph.setdefault("has_recsys_keyword", []).append(
                         ProvenanceRecord(

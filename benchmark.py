@@ -8,8 +8,28 @@ from src.engine.ranking import RankingEngine
 def generate_synthetic_candidates(num: int) -> List[Candidate]:
     candidates = []
     for i in range(num):
-        # 50% chance to have a target title to ensure a large portion passes Stage 1
-        title = "Software Engineer" if random.random() > 0.5 else "Marketing Manager"
+        # 10% chance to have a target title, accurately reflecting a real 100k random pool.
+        # This means ~10,000 candidates will pass Stage 1.
+        # With 3 roles per candidate, we will stress-test the BGE model with ~30,000 strings.
+        # This deliberately fixes the artificially-inflated 50% pass rate from before.
+        is_target = random.random() < 0.10
+        title = "Software Engineer" if is_target else "Marketing Manager"
+        
+        roles = []
+        for r_idx in range(3):
+            roles.append(
+                CareerHistory(
+                    company=f"Company {r_idx}",
+                    title=title,
+                    start_date=f"20{20-r_idx}-01-01",
+                    end_date=None if r_idx == 0 else f"20{20-r_idx+1}-01-01",
+                    duration_months=12,
+                    is_current=(r_idx == 0),
+                    industry="Tech",
+                    company_size="100-500",
+                    description="Worked on various scalable systems and recommenders." if is_target else "Did marketing stuff."
+                )
+            )
         
         c = Candidate(
             candidate_id=f"CAND_SYNC_{i}",
@@ -25,19 +45,7 @@ def generate_synthetic_candidates(num: int) -> List[Candidate]:
                 current_company_size="100-500",
                 current_industry="Tech"
             ),
-            career_history=[
-                CareerHistory(
-                    company="Acme Corp",
-                    title=title,
-                    start_date="2020-01-01",
-                    end_date=None,
-                    duration_months=36,
-                    is_current=True,
-                    industry="Tech",
-                    company_size="100-500",
-                    description="Worked on various scalable systems and recommenders." if title == "Software Engineer" else "Did marketing stuff."
-                )
-            ],
+            career_history=roles,
             skills=[Skill(name="Python", proficiency="expert", duration_months=36)],
             redrob_signals={"recruiter_response_rate": 0.8, "notice_period_days": 15}
         )
@@ -58,8 +66,9 @@ def run_benchmark():
     print("Initializing Ranking Engine...")
     engine = RankingEngine()
     
-    # Mock the SemanticMatcher to simulate pre-computed embeddings
-    engine.semantic_matcher.compute_agreement = mock_compute_agreement
+    # We are explicitly NOT mocking the semantic matcher here anymore.
+    # We need to measure the real wall-clock time of the BGE model on CPU
+    # for the ~50,000 candidates that pass Stage 1.
     
     jd_text = "Looking for a strong Software Engineer with Python and Recommendation Systems experience."
     

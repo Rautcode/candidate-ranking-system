@@ -1,71 +1,91 @@
 import csv
 import json
-import os
+import re
 from pathlib import Path
 from src.engine.ranking import RankingEngine
-from src.ingestion.pdf_parser import PDFParser
 from src.models.candidate import Candidate
 
-def load_candidates():
-    candidates = []
+# Precompile Stage 1 fast structural filters
+TARGET_TITLE_REGEX = re.compile(r'\b(backend|software|machine learning|ml|data|ai)\b', re.IGNORECASE)
+RECSYS_REGEX = re.compile(r'\b(recommendation|recsys|ranking|retrieval|search|pinecone|rag)\b', re.IGNORECASE)
+
+def fast_stage1_filter(data: dict) -> bool:
+    """Returns True if the raw dictionary passes Stage 1 heuristics"""
+    profile = data.get("profile") or {}
     
-    # Try loading from PDFs
-    pdf_dir = Path("data/resumes")
-    if pdf_dir.exists():
-        for i, pdf_path in enumerate(pdf_dir.glob("*.pdf")):
-            try:
-                candidate = PDFParser.parse_to_candidate(str(pdf_path), f"PDF_CAND_{i}")
-                candidates.append(candidate)
-            except Exception as e:
-                print(f"Error parsing {pdf_path}: {e}")
-                
-    # If no PDFs, fallback to golden dataset
-    if not candidates:
-        print("No PDFs found in data/resumes/. Falling back to golden dataset.")
-        json_path = Path("evaluation/golden_dataset/case_03_tier5_promotion.json")
-        if json_path.exists():
-            with open(json_path, "r") as f:
-                data = json.load(f)
-                candidates = [Candidate(**c) for c in data["candidates"]]
-                
-    return candidates
+    current_title = profile.get("current_title") or ""
+    if TARGET_TITLE_REGEX.search(current_title):
+        return True
+        
+    summary = profile.get("summary") or ""
+    headline = profile.get("headline") or ""
+    
+    if RECSYS_REGEX.search(summary) or RECSYS_REGEX.search(headline):
+        return True
+        
+    for role in data.get("career_history", []):
+        desc = role.get("description") or ""
+        if RECSYS_REGEX.search(desc):
+            return True
+            
+    return False
+
+def load_candidates():
+    # Use the official 100K JSONL dataset
+    jsonl_path = Path(r"C:\Users\Admin\Downloads\[PUB] India_runs_data_and_ai_challenge (1)\[PUB] India_runs_data_and_ai_challenge\India_runs_data_and_ai_challenge\candidates.jsonl")
+    
+    if not jsonl_path.exists():
+        print(f"Error: Could not find strict JSON schema input at {jsonl_path}")
+        return [], []
+        
+    survivors = []
+    dropped_raw = []
+    
+    with open(jsonl_path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                try:
+                    data = json.loads(line)
+                    if fast_stage1_filter(data):
+                        survivors.append(Candidate(**data))
+                    else:
+                        c_id = data.get("candidate_id", "UNKNOWN")
+                        dropped_raw.append(c_id)
+                except Exception as e:
+                    print(f"Skipping malformed row: {e}")
+                    
+    return survivors, dropped_raw
 
 def main():
     print("Initializing AI Recruiter Copilot (Ranking Engine)...")
     engine = RankingEngine()
     
-    candidates = load_candidates()
-    if not candidates:
-        print("No candidates found. Exiting.")
+    candidates, dropped_ids = load_candidates()
+    if not candidates and not dropped_ids:
         return
         
     jd_text = "Looking for a seasoned backend engineer with strong Python, FastAPI, and some Machine Learning experience. Ability to design scalable architecture is a must."
     
-    print(f"Processing {len(candidates)} candidates against Job Description...")
-    results = engine.score_candidates(candidates, jd_text)
+    print(f"Processing {len(candidates)} surviving candidates against Job Description...")
+    results = engine.score_candidates(candidates, jd_text, pre_dropped_ids=dropped_ids)
     
     output_file = "ranked_output.csv"
     with open(output_file, mode='w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=[
-            "candidate_id", "should_interview", "score", 
-            "strengths", "risks", "interview_questions", "evidence"
+            "candidate_id", "rank", "score", "reasoning"
         ])
         writer.writeheader()
-        for r in results:
-            r_flat = r.copy()
-            r_flat["strengths"] = " | ".join(r["strengths"])
-            r_flat["risks"] = " | ".join(r["risks"])
-            r_flat["interview_questions"] = " | ".join(r["interview_questions"])
-            # Simplify evidence string for CSV
-            r_flat["evidence"] = f"[{len(r['evidence'])} items derived]"
-            writer.writerow(r_flat)
+        
+        # Enforce exact format required by validate_submission.py
+        for i, r in enumerate(results, start=1):
+            writer.writerow({
+                "candidate_id": r["candidate_id"],
+                "rank": i,
+                "score": f"{r['score']:.4f}",
+                "reasoning": r["reasoning"]
+            })
             
-    print(f"[SUCCESS] Processing complete! Output saved to {output_file}")
-    
-    if results:
-        print("\n--- Top Candidate Copilot Summary ---")
-        summary = {k: v for k, v in results[0].items() if k != "evidence"}
-        print(json.dumps(summary, indent=2))
+    print(f"[SUCCESS] Processing complete! {len(results)} ranked outputs saved to {output_file}")
 
 if __name__ == "__main__":
     main()

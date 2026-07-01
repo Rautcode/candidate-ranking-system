@@ -1,0 +1,69 @@
+# Redrob Hackathon — Submission Metadata
+team_name: "Antigravity"  
+
+primary_contact:
+  name: "Admin"
+  email: "admin@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Admin"
+    email: "admin@example.com"
+    role: "Team Lead & ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/candidate-ranking-system"
+sandbox_link: "https://github.com/YOUR_USERNAME/candidate-ranking-system"
+
+reproduce_command: "python main.py"
+# The single command that produces ranked_output.csv from candidates.jsonl.
+# Should run end-to-end within 5 minutes on CPU with 16GB RAM and no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Windows Box"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini (Antigravity Copilot)"
+
+ai_usage_summary: |
+  Used the Antigravity agentic copilot for architectural pair-programming, codebase refactoring, 
+  and test-driven development (benchmarking the 100K candidates). The agent helped identify 
+  the 55% survival bottleneck and the SHA-256 loop leak. No candidate data was fed to 
+  external LLMs during the actual ranking process (fully local dense retrieval via BGE-small).
+
+# ============================================================================
+# Approach summary (optional but recommended)
+# ============================================================================
+methodology_summary: |
+  A defensive, 4-stage ranking architecture combining deterministic heuristic gates with dense semantic retrieval. 
+  Instead of embedding full resumes (vulnerable to keyword stuffing), we extract a provenance graph and encode 
+  individual career roles separately using BGE-small, taking the Max-Pool similarity score. To guarantee the 
+  300s CPU constraint on 100K candidates, Stage 1 uses regex pre-filtering (dropping 45% of invalid profiles instantly), 
+  and Stage 2 institutes a deterministic heuristic tie-breaker to cap the semantic pool to the top 5,000 candidates. 
+  End-to-end execution completes in 195 seconds.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true        # Yes, we built a Stage 0 honeypot!
+  reproduction_tested: true

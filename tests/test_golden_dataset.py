@@ -39,7 +39,7 @@ def test_case_2a_keyword_stuffer_stage1_drop(engine):
     
     assert len(results) == 1
     assert results[0]["score"] == 0.0
-    assert "filtered during initial structural screening" in results[0]["risks"][0].lower()
+    assert "filtered during initial structural screening" in results[0]["reasoning"]
 
 def test_case_2b_keyword_stuffer_stage3_suppression(engine):
     """
@@ -51,6 +51,7 @@ def test_case_2b_keyword_stuffer_stage3_suppression(engine):
     
     assert len(results) == 1
     # Check that they passed Stage 1, but base score should be < 0.6 due to low sem_score
+    assert "Semantic Match" in results[0]["reasoning"]
     assert results[0]["score"] < 0.6
 def test_case_3_tier_5_promotion(engine):
     """

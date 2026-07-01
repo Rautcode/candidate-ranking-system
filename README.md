@@ -15,9 +15,53 @@ This architecture simulates recruiter intelligence by combining a multi-stage re
 
 ## Architecture
 
-1. **Recruiter Intelligence Layer**: Evaluates career stability, growth (Junior -> Senior progression), and expands skills using an ontology graph (e.g., `FastAPI` -> `Python` & `REST`).
-2. **AI Validation Layer**: Calculates semantic similarity but enforces a **Consistency Check**. If the AI gives a high score to a candidate missing 90% of the hard requirements, the validation layer overrides the hallucination.
-3. **Recruiter Decision Engine**: Outputs structured reasoning, strengths, risks, and dynamically generates custom technical interview questions based on the delta between the JD and the candidate.
+```mermaid
+graph TD
+    classDef input fill:#2b2b2b,stroke:#00f3ff,stroke-width:2px,color:#fff;
+    classDef process fill:#1e1e1e,stroke:#fff,stroke-width:1px,color:#fff;
+    classDef drop fill:#3a0000,stroke:#ff0000,stroke-width:1px,color:#ff8888;
+    classDef output fill:#003300,stroke:#00ff00,stroke-width:2px,color:#aaffaa;
+
+    JD(["Job Description"]):::input --> BGE_JD["BGE-Small Encoder"]:::process
+    Raw(["100,000 Candidates JSONL"]):::input --> Stage1
+
+    subgraph Stage 1: Structural Fast-Filter
+        Stage1["Dictionary Pre-Filter Regex"]:::process
+        Stage1 -- Reject 45% --> Dropped[("Filtered Pool (Score 0)")]:::drop
+        Stage1 -- Accept 55,438 --> Parse["Pydantic Object Validation"]:::process
+    end
+
+    Parse --> Stage0
+    
+    subgraph Stage 0: Honeypot & Features
+        Stage0["Extract Target Titles & RecSys Keywords"]:::process
+        Stage0 --> Graph["Construct Provenance Graph"]:::process
+    end
+
+    Graph --> Cap
+    
+    subgraph Compute Discipline
+        Cap["Sort by Heuristic & Cap at 5,000 Candidates"]:::process
+        Cap -- Reject 50k+ --> Dropped
+        Cap -- Accept Top 5,000 --> Truncate["Truncate Descriptions to 500 Chars"]:::process
+    end
+
+    Truncate --> BGE_Cand["BGE-Small Encoder"]:::process
+
+    subgraph Stage 2: Semantic Max-Pooling
+        BGE_JD --> MaxPool["Compute Cosine Similarity per Role"]:::process
+        BGE_Cand --> MaxPool
+        MaxPool --> Max["Take MAX Similarity Score"]:::process
+    end
+
+    Max --> Stage3
+
+    subgraph Stage 3 & 4: Ranking & Validation
+        Stage3["Merge Semantic Score with Provenance Graph"]:::process
+        Stage3 --> Sort["Deterministic Tie-Break Sort"]:::process
+        Sort --> CSV(["ranked_output.csv (Top 100)"]):::output
+    end
+```
 
 ## Setup & Running
 
@@ -30,7 +74,8 @@ python main.py
 ```
 
 ## Output Format (`ranked_output.csv`)
-- `should_interview`: Boolean decision
-- `final_score`: Hybrid metric (Semantic + Rule-based)
-- `strengths` & `risks`: Explicit recruiter notes
-- `interview_questions`: Auto-generated technical questions targeting candidate weak spots.
+Strictly adheres to the Hackathon 100-row format requirement:
+- `candidate_id`: String (e.g. CAND_0000001)
+- `rank`: Integer (1-100)
+- `score`: Float (calculated via semantic similarity + hard signal multipliers)
+- `reasoning`: Grounded string dynamically generated from ADR 0004 Provenance Graph.
